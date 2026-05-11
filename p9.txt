@@ -1,0 +1,20 @@
+import seaborn as sns
+import matplotlib.pyplot as plt
+import pandas as pd
+
+titanic = sns.load_dataset('titanic')
+Step 2 — Draw the box plot
+plt.figure(figsize=(8,6))
+
+sns.boxplot(
+    x='sex',
+    y='age',
+    hue='survived',
+    data=titanic
+)
+
+plt.title("Age Distribution by Gender with Survival Status")
+plt.xlabel("Gender")
+plt.ylabel("Age")
+plt.legend(title="Survived (0=No, 1=Yes)")
+plt.show()

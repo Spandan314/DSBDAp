@@ -1,0 +1,59 @@
+import pandas as pd
+import numpy as np
+import matplotlib.pyplot as plt
+
+from sklearn.model_selection import train_test_split
+from sklearn.linear_model import LogisticRegression
+from sklearn.metrics import confusion_matrix
+Step 2 — Load your dataset (VERY IMPORTANT PATH FIX)
+👉 Keep your CSV file in the same folder as the notebook
+👉 Or give full Downloads path like this:
+data = pd.read_csv(r"C:\Users\HP\Downloads\Social_Network_Ads.csv")
+data.head()
+Step 3 — Select features and target
+In this dataset:
+•	Features: Age, EstimatedSalary 
+•	Target: Purchased 
+X = data[['Age', 'EstimatedSalary']]
+y = data['Purchased']
+Step 4 — Split into Training and Testing data
+X_train, X_test, y_train, y_test = train_test_split(
+    X, y, test_size=0.25, random_state=0
+)
+Step 5 — Feature Scaling (very important for Logistic Regression)
+from sklearn.preprocessing import StandardScaler
+
+sc = StandardScaler()
+X_train = sc.fit_transform(X_train)
+X_test = sc.transform(X_test)
+Step 6 — Train Logistic Regression model
+model = LogisticRegression()
+model.fit(X_train, y_train)
+Step 7 — Predictions
+y_pred = model.predict(X_test)
+Step 8 — Confusion Matrix
+cm = confusion_matrix(y_test, y_pred)
+print("Confusion Matrix:\n", cm)
+Output format:
+[[TN  FP]
+ [FN  TP]]
+Step 9 — Calculate TP, FP, TN, FN
+TN = cm[0][0]
+FP = cm[0][1]
+FN = cm[1][0]
+TP = cm[1][1]
+
+print("TP:", TP)
+print("TN:", TN)
+print("FP:", FP)
+print("FN:", FN)
+Step 10 — Calculate all metrics
+accuracy = (TP + TN) / (TP + TN + FP + FN)
+error_rate = (FP + FN) / (TP + TN + FP + FN)
+precision = TP / (TP + FP)
+recall = TP / (TP + FN)
+
+print("Accuracy:", accuracy)
+print("Error Rate:", error_rate)
+print("Precision:", precision)
+print("Recall:", recall)

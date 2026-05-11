@@ -1,0 +1,58 @@
+import pandas as pd
+import numpy as np
+
+from sklearn.model_selection import train_test_split
+from sklearn.naive_bayes import GaussianNB
+from sklearn.metrics import confusion_matrix
+Step 2 — Load your dataset (fix the path if needed)
+data = pd.read_csv(r"C:\Users\HP\Downloads\iris.csv")
+data.head()
+Step 3 — Prepare features and target
+Assuming last column is species:
+X = data.iloc[:, :-1]   # all feature columns
+y = data.iloc[:, -1]    # species column
+Step 4 — Split into training and testing
+X_train, X_test, y_train, y_test = train_test_split(
+    X, y, test_size=0.25, random_state=0
+)
+Step 5 — Apply Naïve Bayes (GaussianNB)
+model = GaussianNB()
+model.fit(X_train, y_train)
+Step 6 — Predictions
+y_pred = model.predict(X_test)
+Step 7 — Confusion Matrix
+cm = confusion_matrix(y_test, y_pred)
+print("Confusion Matrix:\n", cm)
+You will get a 3×3 matrix because there are 3 species:
+•	Iris-setosa 
+•	Iris-versicolor 
+•	Iris-virginica 
+Step 8 — Convert to Binary (IMPORTANT for TP, FP, TN, FN)
+TP/FP/TN/FN are defined for binary classification, so we convert to:
+Iris-setosa = Positive (1)
+Others = Negative (0)
+y_test_bin = (y_test == 'Iris-setosa').astype(int)
+y_pred_bin = (y_pred == 'Iris-setosa').astype(int)
+
+cm_bin = confusion_matrix(y_test_bin, y_pred_bin)
+print("Binary Confusion Matrix:\n", cm_bin)
+Step 9 — Extract TP, FP, TN, FN
+TN = cm_bin[0][0]
+FP = cm_bin[0][1]
+FN = cm_bin[1][0]
+TP = cm_bin[1][1]
+
+print("TP:", TP)
+print("TN:", TN)
+print("FP:", FP)
+print("FN:", FN)
+Step 10 — Calculate Metrics
+accuracy = (TP + TN) / (TP + TN + FP + FN)
+error_rate = (FP + FN) / (TP + TN + FP + FN)
+precision = TP / (TP + FP)
+recall = TP / (TP + FN)
+
+print("Accuracy:", accuracy)
+print("Error Rate:", error_rate)
+print("Precision:", precision)
+print("Recall:", recall)

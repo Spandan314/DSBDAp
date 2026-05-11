@@ -1,0 +1,53 @@
+# ================== Academic Performance Data Cleaning & Transformation ====
+# 1. Import libraries
+import pandas as pd
+import numpy as np
+# 2. Load your dataset (change path if needed)
+data = r"C:\Users\hp\Downloads\Academic-Performance-Dataset.csv"
+df = pd.read_csv(data)
+# Preview data
+df.head()
+# ================== STEP 1: Missing Values & Inconsistencies ==================
+# Check structure
+df.info()
+# Count missing values
+df.isnull().sum()
+# Fill missing numeric values with mean
+numeric_cols = df.select_dtypes(include=['int64', 'float64']).columns
+for col in numeric_cols:
+    df[col].fillna(df[col].mean(), inplace=True)
+# Fill missing categorical values with mode
+categorical_cols = df.select_dtypes(include=['object']).columns
+for col in categorical_cols:
+    df[col].fillna(df[col].mode()[0], inplace=True)
+# Remove duplicate rows
+df.drop_duplicates(inplace=True)
+
+# Fix inconsistencies (example: negative marks)
+for col in numeric_cols:
+    df[col] = df[col].apply(lambda x: abs(x))
+# ================== STEP 2: Outlier Detection and Treatment ==================
+# Using IQR Method
+for col in numeric_cols:
+    Q1 = df[col].quantile(0.25)
+    Q3 = df[col].quantile(0.75)
+    IQR = Q3 - Q1
+    lower_bound = Q1 - 1.5 * IQR
+    upper_bound = Q3 + 1.5 * IQR
+    # Replace outliers with median
+    median = df[col].median()
+    df[col] = np.where((df[col] < lower_bound) | (df[col] > upper_bound),
+                       median,
+                       df[col])
+# ================== STEP 3: Data Transformation ==================
+# Example: Log Transformation to reduce skewness in 'Total_Marks' column
+# (Change column name if needed)
+df['Total_Marks_Log'] = np.log1p(df['Total_Marks'])
+# Min-Max Scaling for better scale understanding
+df['Total_Marks_Scaled'] = (df['Total_Marks'] - df['Total_Marks'].min()) / \
+                           (df['Total_Marks'].max() - df['Total_Marks'].min())
+# ================== Final Check ==================
+df.describe()
+df.head()
+# Save cleaned dataset
+df.to_csv("cleaned_academic_performance.csv", index=False)

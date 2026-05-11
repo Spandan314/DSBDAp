@@ -1,0 +1,36 @@
+Step 1 — Import libraries and load dataset
+import pandas as pd
+import matplotlib.pyplot as plt
+import seaborn as sns
+
+# Load your iris dataset file
+df = pd.read_csv("iris.csv")
+
+df.head()
+Step 2 — List features and their types
+print(df.dtypes)
+print("\nShape of dataset:", df.shape)
+print("\nColumn names:", df.columns)
+What you will observe (inference to say)
+•	SepalLength, SepalWidth, PetalLength, PetalWidth → Numeric features 
+•	Species → Nominal (categorical) feature 
+Step 3 — Histogram for each numeric feature
+df.hist(figsize=(10,8))
+plt.tight_layout()
+plt.show()
+Inference to say
+•	Histograms show how values of each feature are distributed. 
+•	Petal length and petal width show clear grouping patterns. 
+•	Sepal width is more normally distributed. 
+Step 4 — Boxplot for each feature
+plt.figure(figsize=(10,6))
+sns.boxplot(data=df.drop(columns=['Species']))
+plt.show()
+Step 5 — Boxplot feature-wise (clear view)
+for col in df.columns[:-1]:
+    plt.figure()
+    sns.boxplot(y=df[col])
+    plt.title(col)
+    plt.show()
+Step 6 — Compare distributions and identify outliers
+df.describe()
